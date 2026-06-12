@@ -1,0 +1,30 @@
+{
+  "name": "gpt-xiaotuanzi",
+  "version": "1.0.0",
+  "description": "一只住在桌面上的 GPT 小团子",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.gpt.xiaotuanzi",
+    "productName": "GPT小团子",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "portable"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GPT小团子</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main id="pet-area" aria-label="GPT小团子桌面宠物">
+      <div id="bubble" class="bubble" role="status" aria-live="polite"></div>
+
+      <button id="pet" class="pet" type="button" aria-label="摸摸 GPT 小团子">
+        <span class="spark spark-one">✦</span>
+        <span class="spark spark-two">✦</span>
+        <svg viewBox="0 0 220 190" aria-hidden="true">
+          <defs>
+            <linearGradient id="body-gradient" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f3fff8"/>
+              <stop offset="0.55" stop-color="#bdf7db"/>
+              <stop offset="1" stop-color="#77d9b2"/>
+            </linearGradient>
+            <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%">
+              <feDropShadow dx="0" dy="9" stdDeviation="7" flood-color="#146b52" flood-opacity=".24"/>
+            </filter>
+          </defs>
+
+          <ellipse class="ground-shadow" cx="110" cy="173" rx="70" ry="11"/>
+          <path class="tuft" d="M77 47c-9-19 9-34 28-25 6-17 34-15 36 6 19-5 31 15 18 30z"/>
+          <path class="body" filter="url(#shadow)" d="M42 111c0-42 28-70 68-70s68 28 68 70c0 39-26 61-68 61s-68-22-68-61z"/>
+          <path class="belly" d="M65 124c7 31 84 38 94-1-13 14-27 20-48 20-20 0-34-5-46-19z"/>
+          <ellipse class="cheek" cx="72" cy="111" rx="14" ry="7"/>
+          <ellipse class="cheek" cx="148" cy="111" rx="14" ry="7"/>
+          <path class="eye" d="M76 91c7-7 14-7 21 0"/>
+          <path class="eye" d="M123 91c7-7 14-7 21 0"/>
+          <path class="mouth" d="M101 111c6 6 12 6 18 0"/>
+          <path class="arm arm-left" d="M52 126c-18 4-20 19-8 24 9 3 17-5 22-14"/>
+          <path class="arm arm-right" d="M168 126c18 4 20 19 8 24-9 3-17-5-22-14"/>
+          <circle class="berry" cx="157" cy="62" r="10"/>
+          <path class="berry-leaf" d="M157 53c-2-9 5-13 12-11-1 7-5 11-12 11z"/>
+          <text class="gpt-mark" x="110" y="137" text-anchor="middle">GPT</text>
+        </svg>
+      </button>
+
+      <p class="hint">拖动我 · 点点我 · 右键菜单</p>
+    </main>
+    <script src="renderer.js"></script>
+  </body>
+</html>

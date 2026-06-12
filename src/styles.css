@@ -1,0 +1,215 @@
+:root {
+  color-scheme: light;
+  font-family: "Microsoft YaHei", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+body {
+  -webkit-app-region: drag;
+}
+
+#pet-area {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 8px;
+}
+
+.pet {
+  -webkit-app-region: no-drag;
+  position: relative;
+  width: 224px;
+  height: 194px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  cursor: grab;
+  touch-action: none;
+}
+
+.pet:active {
+  cursor: grabbing;
+}
+
+.pet svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: breathe 3s ease-in-out infinite;
+}
+
+.body,
+.tuft {
+  fill: url("#body-gradient");
+  stroke: #268c6d;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.tuft {
+  transform-origin: 110px 57px;
+  animation: tuft-wave 2.4s ease-in-out infinite;
+}
+
+.belly {
+  fill: #eafff4;
+  opacity: .66;
+}
+
+.ground-shadow {
+  fill: #185f4b;
+  opacity: .18;
+}
+
+.eye,
+.mouth,
+.arm {
+  fill: none;
+  stroke: #205c4c;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.arm {
+  stroke-width: 6;
+}
+
+.cheek {
+  fill: #ff91a8;
+  opacity: .52;
+}
+
+.berry {
+  fill: #c7255d;
+  stroke: #8c1741;
+  stroke-width: 2;
+}
+
+.berry-leaf {
+  fill: #388e63;
+}
+
+.gpt-mark {
+  fill: #2a8166;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.bubble {
+  -webkit-app-region: no-drag;
+  position: absolute;
+  z-index: 4;
+  top: 12px;
+  max-width: 220px;
+  min-height: 42px;
+  padding: 10px 14px;
+  border: 2px solid #52b994;
+  border-radius: 18px;
+  color: #185d49;
+  background: rgba(248, 255, 251, .96);
+  box-shadow: 0 6px 18px rgba(31, 116, 87, .18);
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(7px) scale(.96);
+  transition: opacity .18s ease, transform .18s ease;
+  pointer-events: none;
+}
+
+.bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: calc(50% - 7px);
+  width: 12px;
+  height: 12px;
+  border-right: 2px solid #52b994;
+  border-bottom: 2px solid #52b994;
+  background: rgba(248, 255, 251, .96);
+  transform: rotate(45deg);
+}
+
+.bubble.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.spark {
+  position: absolute;
+  z-index: 3;
+  color: #48bf91;
+  font-size: 18px;
+  pointer-events: none;
+  animation: sparkle 1.8s ease-in-out infinite;
+}
+
+.spark-one {
+  top: 43px;
+  left: 20px;
+}
+
+.spark-two {
+  top: 78px;
+  right: 15px;
+  animation-delay: .7s;
+}
+
+.hint {
+  -webkit-app-region: no-drag;
+  margin: -2px 0 0;
+  color: rgba(23, 91, 71, .66);
+  font-size: 11px;
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity .2s ease;
+  pointer-events: none;
+}
+
+#pet-area:hover .hint {
+  opacity: 1;
+}
+
+.pet.clicked svg {
+  animation: boop .42s ease;
+}
+
+@keyframes breathe {
+  0%, 100% { transform: translateY(2px) scale(1); }
+  50% { transform: translateY(-3px) scale(1.015, .985); }
+}
+
+@keyframes tuft-wave {
+  0%, 100% { transform: rotate(-1deg); }
+  50% { transform: rotate(4deg); }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: .15; transform: scale(.6) rotate(0); }
+  50% { opacity: .9; transform: scale(1.1) rotate(20deg); }
+}
+
+@keyframes boop {
+  0%, 100% { transform: translateY(0) scale(1); }
+  45% { transform: translateY(7px) scale(1.08, .88); }
+  72% { transform: translateY(-5px) scale(.96, 1.06); }
+}
